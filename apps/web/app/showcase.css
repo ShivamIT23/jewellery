@@ -1,0 +1,23 @@
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--client-accent, #b8860b) 24%, transparent);
+    color: inherit;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-spec {
+  font-family: var(--font-spec), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}

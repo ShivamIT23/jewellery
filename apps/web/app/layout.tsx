@@ -1,15 +1,37 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata } from "next"
+import { Bodoni_Moda, Manrope, JetBrains_Mono } from "next/font/google"
 
 import "@workspace/ui/globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@workspace/ui/lib/utils";
+import "./showcase.css"
+import { cn } from "@workspace/ui/lib/utils"
+import { getClientConfig } from "@/config/client.config"
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const bodoniModa = Bodoni_Moda({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
 })
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-body",
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-spec",
+})
+
+export function generateMetadata(): Metadata {
+  const client = getClientConfig()
+  return {
+    title: `${client.brandName} — ${client.tagline}`,
+    description: client.storyBody,
+  }
+}
 
 export default function RootLayout({
   children,
@@ -19,11 +41,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={cn(
+        "antialiased",
+        bodoniModa.variable,
+        manrope.variable,
+        jetbrainsMono.variable
+      )}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="font-body bg-[#FAF7F2] text-[#1A1412]">
+        {children}
       </body>
     </html>
   )
