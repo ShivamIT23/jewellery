@@ -134,7 +134,7 @@ export function JewelleryShowcase({ client }: JewelleryShowcaseProps) {
             className="inline-flex items-center gap-2 rounded-full bg-[#1D4E3E] px-4 py-2 text-xs font-semibold tracking-wide text-[#FAF7F2] transition-colors hover:bg-[#235F4B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF7F2] sm:px-5 sm:py-2.5 sm:text-sm"
           >
             <MessageCircle className="size-4" aria-hidden="true" />
-            <span>WhatsApp Concierge</span>
+            <span>WhatsApp</span>
           </a>
         </div>
       </header>

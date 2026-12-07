@@ -13,7 +13,7 @@ import type { ClientConfig } from "./types"
  *      to preview a different client without editing this file.
  * ============================================================================
  */
-export const ACTIVE_CLIENT_ID: keyof typeof CLIENTS = "neha-jewellers"
+export const ACTIVE_CLIENT_ID: keyof typeof CLIENTS = "bl-jewellers"
 
 export const CLIENTS: Record<string, ClientConfig> = {
   "neha-jewellers": {
